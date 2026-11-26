@@ -3,4 +3,7 @@ etc/odoo-server.log*
 etc/addons/
 etc/sessions/
 etc/filestore/
-addons/
+addons/*
+!addons/.gitkeep
+logs/*
+!logs/.gitkeep

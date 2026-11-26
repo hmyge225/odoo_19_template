@@ -7,4 +7,4 @@ RUN pip3 install --no-cache-dir --break-system-packages qifparse openpyxl pandas
 USER odoo
 
 # pandans = Ressource Humaines 
-# qifparse = base_accounting 
+# qifparse = base_accounting

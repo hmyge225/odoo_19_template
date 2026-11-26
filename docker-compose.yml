@@ -20,9 +20,20 @@ services:
       - "8071:8069"
     volumes:
       - odoo-web-data:/var/lib/odoo
+      - ./logs:/var/log/odoo
       - ./addons:/mnt/extra-addons
       - ./etc/odoo.conf:/etc/odoo/odoo.conf
     restart: always
+
+  logrotate:
+    build:
+      context: .
+      dockerfile: Dockerfile.logrotate
+    volumes:
+      - ./logs:/var/log/odoo
+    depends_on:
+      - web
+    restart: unless-stopped
     
 volumes:
   odoo-db-data:

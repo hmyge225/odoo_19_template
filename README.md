@@ -15,6 +15,9 @@
 ## Etape 3 (Vérifie qifparse):
     docker-compose exec web python3 -c "import qifparse; print('qifparse OK')"
 
+## Journaux Odoo:
+    logs/odoo-server.log (rotation à 10 Mo, conservation de 7 archives compressées)
+
 --------------------------------------------------------------------------------
 ## NB : --Notions Utiles-- 
     

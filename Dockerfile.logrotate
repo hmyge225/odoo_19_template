@@ -1,0 +1,9 @@
+FROM debian:bookworm-slim
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends logrotate \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY etc/logrotate-odoo.conf /etc/logrotate.d/odoo
+
+CMD ["sh", "-c", "while :; do logrotate -s /tmp/logrotate.status /etc/logrotate.d/odoo; sleep 60; done"]
